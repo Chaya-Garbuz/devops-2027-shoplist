@@ -1,20 +1,13 @@
-# בוחן שיעורים 1-2:
+# תשובות שיעור 2
 
-1. ג
-2. ב
-3. ב
-4. דרך הרשת, בבקשות HTTP.
-5. ג
-6. כי stats לא מדבר עם מסד הנתונים. הוא מקבל את רשימת המוצרים מה-backend.
-7. יש הרבה חלקים לנהל, וכל סרוויס צריך לפרוס ולתחזק בנפרד.
-8. image הוא התבנית (כמו מתכון), ו-container הוא עותק שרץ ממנה.
-9. ב
-10. ב
-11. הפורט במחשב שלי. הוא מחובר לפורט 80 בתוך ה-container.
-12. ב
-13. כדי שה-cache יעבוד. אם רק הקוד משתנה, לא צריך להתקין שוב את התלויות.
-14. localhost בתוך container זה רק ה-container עצמו. 0.0.0.0 מקבל חיבורים גם מבחוץ, דרך הפורט שפתחנו.
-15. כדי שהסיסמה לא תהיה בקוד וב-Git, ואפשר יהיה לשנות אותה בלי לשנות את הקוד.
-16. כי stats צריך לבקש את המוצרים מה-backend, וה-backend לא רץ.
-17. docker stop עוצר את ה-container אבל הוא נשאר. docker rm מוחק אותו.
-18. הוא הוריד את הגרסה latest. היא משתנה עם הזמן, אז לא יודעים בדיוק מה ירוץ.
+1. `docker build -t greeter:v1 lessons/02-docker-basics/homework/greeter`
+
+2. `docker run -d -p 9000:8000 --name greeter greeter:v1`
+
+3. מוסיפים משתנה סביבה: `-e GREETING=Shalom`
+   הפקודה המלאה: `docker run -d -p 9000:8000 --name greeter -e GREETING=Shalom greeter:v1`
+
+4. `{"message": "Shalom, Rivka!"}`
+
+5. השלבים FROM, WORKDIR, COPY requirements.txt ו-RUN pip install יסומנו CACHED, כי לא השתנה בהם כלום.
+   השלב COPY app.py וכל מה שאחריו ירוצו מחדש, כי הקובץ השתנה. ברגע ששלב משתנה, כל השלבים שאחריו נבנים מחדש.
